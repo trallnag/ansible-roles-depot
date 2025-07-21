@@ -22,7 +22,7 @@
     windows_powershell__profile_bottom_script_win_path: >-
       {{ windows_powershell__config_dir_win_path }}\Profile-Bottom.ps1
 
-- name: Set misc facts
+- name: Set miscellaneous facts
   ansible.builtin.set_fact:
     windows_powershell__exe_path: >-
       {{ windows_mount_dir_path }}/Program Files/PowerShell/7/pwsh.exe
