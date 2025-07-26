@@ -22,10 +22,16 @@
     windows_powershell__profile_bottom_script_win_path: >-
       {{ windows_powershell__config_dir_win_path }}\Profile-Bottom.ps1
 
-- name: Set miscellaneous facts
+- name: Set exe path fact
   ansible.builtin.set_fact:
     windows_powershell__exe_path: >-
       {{ windows_mount_dir_path }}/Program Files/PowerShell/7/pwsh.exe
+
+- name: Set exe wrapper fact
+  ansible.builtin.set_fact:
+    windows_powershell__exe_wrapper: >-
+      "{{ windows_powershell__exe_path }}"
+      -NoLogo -NoProfile -NonInteractive -ExecutionPolicy Bypass
 
 - name: Check executable existence
   ansible.builtin.stat:
@@ -60,23 +66,23 @@
 - name: Trust gallery
   ansible.builtin.command:
     cmd: >-
-      pwsh.exe -NoLogo -NoProfile -NonInteractive -ExecutionPolicy Bypass -File
-      "{{ role_path }}/files/trust-gallery.ps1"
+      {{ windows_powershell__exe_wrapper }} -File
+      {{ role_path }}/files/trust-gallery.ps1
   register: this
   changed_when: "'status=changed' in this.stdout"
 
 - name: Install modules
   ansible.builtin.command:
     cmd: >-
-      pwsh.exe -NoLogo -NoProfile -NonInteractive -ExecutionPolicy Bypass -File
-      "{{ role_path }}/files/install-modules.ps1"
+      {{ windows_powershell__exe_wrapper }} -File
+      {{ role_path }}/files/install-modules.ps1
   register: this
   changed_when: "'status=changed' in this.stdout"
 
 - name: Set up misc
   ansible.builtin.command:
     cmd: >-
-      pwsh.exe -NoLogo -NoProfile -NonInteractive -ExecutionPolicy Bypass -File
-      "{{ role_path }}/files/set-up-misc.ps1"
+      {{ windows_powershell__exe_wrapper }} -File
+      {{ role_path }}/files/set-up-misc.ps1
   register: this
   changed_when: "'status=changed' in this.stdout"

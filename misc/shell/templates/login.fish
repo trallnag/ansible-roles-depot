@@ -15,7 +15,6 @@ set x $HOME/.local/bin && contains $x $fish_user_paths && test -d $x && set -Ua 
 # -z-4 or --window=-4
 # -J or --status-column
 # -x4 or --tabs=4
-# -X or --no-init
 set -gx LESS "-F -i -M -R -S -W -z-4 -J -x4"
 
 # Language.

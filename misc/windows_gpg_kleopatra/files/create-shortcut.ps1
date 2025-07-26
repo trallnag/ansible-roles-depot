@@ -19,7 +19,7 @@ $shortcutPath += ".lnk"
 #
 
 if (Test-Path $shortcutPath) {
-    Remove-Item $shortcutPath -Force
+  Remove-Item $shortcutPath -Force
 }
 
 #
@@ -42,8 +42,8 @@ $shortcut.Save()
 $process = Get-Process -Name kleopatra -ErrorAction SilentlyContinue
 
 if (-not $process) {
-    Start-Process `
-        -WindowStyle Hidden `
-        -FilePath $executablePath `
-        -ArgumentList "--daemon"
+  Start-Process `
+    -WindowStyle Hidden `
+    -FilePath $executablePath `
+    -ArgumentList "--daemon"
 }

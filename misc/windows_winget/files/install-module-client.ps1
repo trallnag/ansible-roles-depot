@@ -4,24 +4,23 @@ $Env:TERM = "dumb"
 $ErrorActionPreference = "Stop"
 Set-StrictMode -Version Latest
 
-function Install-ModuleWrapped {
+function Install-PSResourceWrapped {
   [CmdletBinding()]
   param(
     [Parameter(Mandatory = $true)]
-    [string]$ModuleName
+    [string]$Name
   )
 
-  $module = Get-InstalledModule -Name $ModuleName -ErrorAction SilentlyContinue
+  $module = Get-InstalledPSResource -Name $Name -ErrorAction SilentlyContinue
 
   if ($module -eq $null) {
-    Install-Module `
-      -Name $ModuleName `
+    Install-PSResource `
+      -Name $Name `
       -Repository PSGallery `
-      -Scope CurrentUser `
-      -AllowClobber
+      -Scope CurrentUser
 
     Write-Output "status=changed"
   }
 }
 
-Install-ModuleWrapped -ModuleName Microsoft.WinGet.Client
+Install-PSResourceWrapped -Name Microsoft.WinGet.Client

@@ -1,7 +1,7 @@
 - name: Install module WinGetClient
   ansible.builtin.command:
     cmd: >-
-      pwsh.exe -NoLogo -NoProfile -NonInteractive -ExecutionPolicy Bypass -File
+      {{ windows_powershell__exe_wrapper }} -File
       "{{ role_path }}/files/install-module-client.ps1"
   register: task
   changed_when: "'status=changed' in task.stdout"
@@ -9,7 +9,7 @@
 - name: Get installed packages
   ansible.builtin.command:
     cmd: >-
-      pwsh.exe -NoLogo -NoProfile -NonInteractive -ExecutionPolicy Bypass -File
+      {{ windows_powershell__exe_wrapper }} -File
       "{{ role_path }}/files/get-installed-packages.ps1"
   register: get_installed_packages
   changed_when: false
@@ -18,18 +18,23 @@
   ansible.builtin.set_fact:
     windows_winget_installed_packages: "{{ get_installed_packages.stdout_lines }}"
 
+- name: Print installed packages fact
+  ansible.builtin.debug:
+   var: windows_winget_installed_packages
+
 - name: Install packages
-  ansible.builtin.command:
-    argv:
-      - pwsh.exe
-      - -NoLogo
-      - -NoProfile
-      - -NonInteractive
-      - -Command
-      - |
-        Set-StrictMode -Version Latest
-        winget install --exact --source=winget --id={{ item }}
   when: windows_winget_installed_packages is not contains(item)
+  ansible.builtin.command:
+    cmd: >-
+      {{ windows_powershell__exe_wrapper }} -Command "{{ winget_cmd }}"
+  vars:
+    winget_cmd: >-
+      winget install
+      --accept-package-agreements
+      --no-upgrade
+      --exact
+      --source winget
+      --id {{ item }}
   loop:
     - Anki.Anki
     - Cryptomator.Cryptomator
@@ -46,4 +51,5 @@
     - Obsidian.Obsidian
     - Python.Python.3.13
     - VideoLAN.VLC
+    - WinMerge.WinMerge
     - xanderfrangos.twinkletray

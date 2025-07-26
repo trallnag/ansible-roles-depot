@@ -15,7 +15,6 @@ x=$HOME/.local/bin && [[ -d $x && :$PATH: != *:$x:* ]] && PATH="$x:$PATH"
 # -z-4 or --window=-4
 # -J or --status-column
 # -x4 or --tabs=4
-# -X or --no-init
 export LESS="-F -i -M -R -S -W -z-4 -J -x4"
 
 # Language.

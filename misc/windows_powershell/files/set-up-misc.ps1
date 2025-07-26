@@ -4,11 +4,9 @@ $Env:TERM = "dumb"
 $ErrorActionPreference = "Stop"
 Set-StrictMode -Version Latest
 
-try {
-  Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
-} catch {
-  $allowedMessage = "*PowerShell updated your execution policy successfully*"
-  if (($_ | Out-String) -notlike $allowedMessage) {
-    throw
-  }
+$executionPolicy = "RemoteSigned"
+
+if ((Get-ExecutionPolicy -Scope CurrentUser) -ne $executionPolicy) {
+  Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy $executionPolicy
+  Write-Output "status=changed"
 }

@@ -10,7 +10,7 @@
     dest: /home/{{ ansible_user }}/.aws/config
     mode: u=rw,g=,o=
     backup: true
-   
+
 - name: Set up environment in Bash
   ansible.builtin.blockinfile:
     path: "{{ shell__bash_login_script_path }}"

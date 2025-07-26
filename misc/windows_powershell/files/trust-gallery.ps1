@@ -4,7 +4,9 @@ $Env:TERM = "dumb"
 $ErrorActionPreference = "Stop"
 Set-StrictMode -Version Latest
 
-if ((Get-PSRepository -Name PSGallery).InstallationPolicy -ne "Trusted") {
-  Set-PSRepository -Name PSGallery -InstallationPolicy Trusted
+$installationPolicy = "Trusted"
+
+if ((Get-PSRepository -Name PSGallery).InstallationPolicy -ne $installationPolicy) {
+  Set-PSRepository -Name PSGallery -InstallationPolicy $installationPolicy
   Write-Output "status=changed"
 }
