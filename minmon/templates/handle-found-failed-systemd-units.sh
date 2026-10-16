@@ -14,7 +14,7 @@ toast_msg="MinMon: Systemd is in a degraded state. There are failed units \
 check=$MINMON_CHECK_NAME alarm=$MINMON_ALARM_NAME"
 
 # shellcheck disable=SC2288
-"{{ windows_burnt_toast__send_burnt_toast_exe_path }}" \
+"{{ windows_burnt_toast__send_exe_path }}" \
   --id "$(date +%s)" --message "$toast_msg"
 
 mail_subject="MinMon: Systemd is in a degraded state. There are failed units."

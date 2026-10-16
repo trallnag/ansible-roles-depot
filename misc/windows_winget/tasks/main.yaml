@@ -1,16 +1,16 @@
 - name: Install module WinGetClient
   ansible.builtin.command:
     cmd: >-
-      {{ windows_powershell__exe_wrapper }} -File
-      "{{ role_path }}/files/install-module-client.ps1"
+      {{ windows_powershell__exe_wrapper }}
+      -File "{{ role_path }}/files/install-module-client.ps1"
   register: task
   changed_when: "'status=changed' in task.stdout"
 
 - name: Get installed packages
   ansible.builtin.command:
     cmd: >-
-      {{ windows_powershell__exe_wrapper }} -File
-      "{{ role_path }}/files/get-installed-packages.ps1"
+      {{ windows_powershell__exe_wrapper }}
+      -File "{{ role_path }}/files/get-installed-packages.ps1"
   register: get_installed_packages
   changed_when: false
 
@@ -34,7 +34,7 @@
       --no-upgrade
       --exact
       --source winget
-      --id {{ item }}
+      --id '{{ item }}'
   loop:
     - Anki.Anki
     - Cryptomator.Cryptomator

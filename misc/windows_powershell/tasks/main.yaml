@@ -31,7 +31,10 @@
   ansible.builtin.set_fact:
     windows_powershell__exe_wrapper: >-
       "{{ windows_powershell__exe_path }}"
-      -NoLogo -NoProfile -NonInteractive -ExecutionPolicy Bypass
+      -NoLogo
+      -NoProfile
+      -NonInteractive
+      -ExecutionPolicy Bypass
 
 - name: Check executable existence
   ansible.builtin.stat:
@@ -66,23 +69,23 @@
 - name: Trust gallery
   ansible.builtin.command:
     cmd: >-
-      {{ windows_powershell__exe_wrapper }} -File
-      {{ role_path }}/files/trust-gallery.ps1
+      {{ windows_powershell__exe_wrapper }}
+      -File "{{ role_path }}/files/trust-gallery.ps1"
   register: this
   changed_when: "'status=changed' in this.stdout"
 
 - name: Install modules
   ansible.builtin.command:
     cmd: >-
-      {{ windows_powershell__exe_wrapper }} -File
-      {{ role_path }}/files/install-modules.ps1
+      {{ windows_powershell__exe_wrapper }}
+      -File "{{ role_path }}/files/install-modules.ps1"
   register: this
   changed_when: "'status=changed' in this.stdout"
 
 - name: Set up misc
   ansible.builtin.command:
     cmd: >-
-      {{ windows_powershell__exe_wrapper }} -File
-      {{ role_path }}/files/set-up-misc.ps1
+      {{ windows_powershell__exe_wrapper }}
+      -File "{{ role_path }}/files/set-up-misc.ps1"
   register: this
   changed_when: "'status=changed' in this.stdout"

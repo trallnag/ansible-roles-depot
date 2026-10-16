@@ -20,7 +20,7 @@ if ! find "$lock_file_toast" -mmin -10 -print -quit 2>/dev/null | grep -q .; the
 
   echo "Sending notification... unit=\"$unit_name\"" >&2
 
-  "{{ windows_burnt_toast__send_burnt_toast_exe_path }}" \
+  "{{ windows_burnt_toast__send_exe_path }}" \
     --id "$(date +%s)" \
     --message "Systemd unit \"$unit_name\" is failing."
 

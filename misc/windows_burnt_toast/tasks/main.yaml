@@ -10,7 +10,7 @@
 
 - name: Set misc facts
   ansible.builtin.set_fact:
-    windows_burnt_toast__send_burnt_toast_exe_path: >-
+    windows_burnt_toast__send_exe_path: >-
       {{ base_dirs_fhs__opt_exe_dir_path }}/send-burnt-toast
 
     windows_burnt_toast__icon_path: >-
@@ -44,15 +44,15 @@
 - name: Symlink script
   ansible.builtin.file:
     src: "{{ windows_burnt_toast__data_dir_path }}/send-burnt-toast.sh"
-    dest: "{{ windows_burnt_toast__send_burnt_toast_exe_path }}"
+    dest: "{{ windows_burnt_toast__send_exe_path }}"
     state: link
   become: true
 
 - name: Install module
   ansible.builtin.command:
     cmd: >-
-      pwsh.exe -NoLogo -NoProfile -NonInteractive -ExecutionPolicy Bypass -File
-      "{{ role_path }}/files/install-module.ps1"
+      {{ windows_powershell__exe_wrapper }}
+      -File "{{ role_path }}/files/install-module.ps1"
       -IconPath "{{ windows_burnt_toast__icon_win_path }}"
   register: this
   changed_when: "'status=changed' in this.stdout"
@@ -60,7 +60,8 @@
 - name: Register app
   ansible.builtin.command:
     cmd: >-
-      pwsh.exe -NoLogo -NoProfile -NonInteractive -ExecutionPolicy Bypass -File
-      "{{ role_path }}/files/register-app.ps1"
+      {{ windows_powershell__exe_wrapper }}
+      -File "{{ role_path }}/files/register-app.ps1"
       -IconPath "{{ windows_burnt_toast__icon_win_path }}"
-  changed_when: false
+  register: this
+  changed_when: "'status=changed' in this.stdout"

@@ -15,7 +15,7 @@ target = "Journal"
 [[actions]]
 name = "SendBurntToast"
 type = "Process"
-path = "{{ windows_burnt_toast__send_burnt_toast_exe_path }}"
+path = "{{ windows_burnt_toast__send_exe_path }}"
 arguments = ["--message", "{% raw %}MinMon: {{message}} check={{check_name}} alarm={{alarm_name}}{% endraw %}"]
 
 #endregion

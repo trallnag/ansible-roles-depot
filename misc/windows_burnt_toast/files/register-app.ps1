@@ -3,14 +3,11 @@ param(
     [string]$IconPath
 )
 
-$Env:__SuppressAnsiEscapeSequences = "1"
-$Env:NO_COLOR = "1"
-$Env:TERM = "dumb"
 $ErrorActionPreference = "Stop"
 Set-StrictMode -Version Latest
 
 if (-not (Test-Path -Path $IconPath -PathType Leaf)) {
-    Write-Error "Given IconPath does not point to a file: `"$IconPath`"."
+    Write-Error "Given IconPath does not point to a file: '$IconPath'."
     exit 1
 }
 
@@ -33,53 +30,39 @@ function Register-NotificationApp {
     $currentUserRegPath = "HKCU:\Software\Classes\AppUserModelId"
 
     if (!(Test-Path $currentUserRegPath)) {
-        New-Item -Path $currentUserRegPath -Force
+        New-Item -Path $currentUserRegPath
     }
 
     $regPath = Join-Path -Path $currentUserRegPath -ChildPath $AppID
 
     if (!(Test-Path $regPath)) {
-        New-Item -Path $currentUserRegPath -Name $AppID -Force
+        New-Item -Path $currentUserRegPath -Name $AppID
+    }
+    else {
+        return
     }
 
-    $displayName = (Get-ItemProperty `
+    New-ItemProperty `
         -Path $regPath `
         -Name DisplayName `
-        -ErrorAction SilentlyContinue
-    ).DisplayName
+        -Value $AppDisplayName `
+        -PropertyType String
 
-    if ($displayName -ne $AppDisplayName) {
-        New-ItemProperty `
-            -Path $regPath `
-            -Name DisplayName `
-            -Value $AppDisplayName `
-            -PropertyType String `
-            -Force
-    }
-
-    $showInSettingsValue = (Get-ItemProperty `
+    New-ItemProperty `
         -Path $regPath `
         -Name ShowInSettings `
-        -ErrorAction SilentlyContinue
-    ).ShowInSettings
-
-    if ($showInSettingsValue -ne $ShowInSettings) {
-        New-ItemProperty `
-            -Path $regPath `
-            -Name ShowInSettings `
-            -Value $ShowInSettings `
-            -PropertyType DWORD `
-            -Force
-    }
+        -Value $ShowInSettings `
+        -PropertyType DWORD
 
     if ($IconPath -and (Test-Path $IconPath -PathType Leaf)) {
         New-ItemProperty `
             -Path $regPath `
             -Name IconUri `
             -Value $IconPath `
-            -PropertyType String `
-            -Force
+            -PropertyType String
     }
+
+    Write-Output "status=changed"
 }
 
 Register-NotificationApp `
