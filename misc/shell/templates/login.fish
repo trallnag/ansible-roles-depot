@@ -1,3 +1,5 @@
+# ANSIBLE-01a26f54-4359-702c-9c0e-19859774fd28
+
 # PATH.
 set x "{{ base_dirs_fhs__opt_exe_dir_path }}" && contains $x $fish_user_paths && test -d $x && set -Ua fish_user_paths $x
 set x /usr/local/sbin && contains $x $fish_user_paths && test -d $x && set -Ua fish_user_paths $x

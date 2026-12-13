@@ -1,3 +1,5 @@
+# ANSIBLE-01a26f5a-1e08-7ec2-9c56-ae4e05c50b52
+
 #
 # This file '.zprofile' is similar to '.zlogin', except that it is sourced
 # before '.zshrc'. '.zprofile' is meant as an alternative to '.zlogin' for

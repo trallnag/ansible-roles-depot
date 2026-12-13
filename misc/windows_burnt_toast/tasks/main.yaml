@@ -36,14 +36,14 @@
 
 - name: Render and place script
   ansible.builtin.template:
-    src: send-burnt-toast.sh
-    dest: "{{ windows_burnt_toast__data_dir_path }}/send-burnt-toast.sh"
+    src: send-burnt-toast.bash
+    dest: "{{ windows_burnt_toast__data_dir_path }}/send-burnt-toast.bash"
     mode: u=rwx,g=rx,o=rx
   become: true
 
 - name: Symlink script
   ansible.builtin.file:
-    src: "{{ windows_burnt_toast__data_dir_path }}/send-burnt-toast.sh"
+    src: "{{ windows_burnt_toast__data_dir_path }}/send-burnt-toast.bash"
     dest: "{{ windows_burnt_toast__send_exe_path }}"
     state: link
   become: true

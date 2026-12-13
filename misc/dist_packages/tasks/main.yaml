@@ -6,5 +6,6 @@
       - socat
       - telnet
       - unzip
+      - uuid-runtime
       - zip
   become: true

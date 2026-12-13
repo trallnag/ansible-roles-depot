@@ -1,5 +1,6 @@
 $ErrorActionPreference = "Stop"
 Set-StrictMode -Version Latest
+$PSStyle.OutputRendering = 'PlainText'
 
 $moduleName = "BurntToast"
 $moduleVersion = "0.8.5"

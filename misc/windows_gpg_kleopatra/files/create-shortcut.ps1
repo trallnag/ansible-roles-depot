@@ -1,12 +1,13 @@
 $ErrorActionPreference = "Stop"
 Set-StrictMode -Version Latest
+$PSStyle.OutputRendering = 'PlainText'
 
 #
 # Set variables.
 #
 
 $shortcutName = "Kleopatra"
-$executablePath = "C:\Program Files (x86)\Gpg4win\bin\kleopatra.exe"
+$executablePath = "C:\Program Files\Gpg4win\bin\kleopatra.exe"
 $startupPath = [System.Environment]::GetFolderPath("Startup")
 $shortcutPath = [System.IO.Path]::Combine($startupPath, $shortcutName)
 $shortcutPath += ".lnk"

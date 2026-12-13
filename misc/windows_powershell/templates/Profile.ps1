@@ -1,3 +1,5 @@
+# ANSIBLE-01a26f58-120f-7a2f-8e57-295872ad4406
+
 . "{{ windows_powershell__profile_top_script_win_path }}"
 
 Set-PSReadLineOption -Colors @{

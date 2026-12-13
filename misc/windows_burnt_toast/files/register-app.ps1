@@ -5,6 +5,7 @@ param(
 
 $ErrorActionPreference = "Stop"
 Set-StrictMode -Version Latest
+$PSStyle.OutputRendering = 'PlainText'
 
 if (-not (Test-Path -Path $IconPath -PathType Leaf)) {
     Write-Error "Given IconPath does not point to a file: '$IconPath'."

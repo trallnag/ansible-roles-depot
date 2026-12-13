@@ -40,16 +40,14 @@
     - Cryptomator.Cryptomator
     - DigitalScholar.Zotero
     - Git.Git
-    - Greenshot.Greenshot
     - JGraph.Draw
     - KeePassXCTeam.KeePassXC
-    - MartiCliment.UniGetUI
+    - Devolutions.UniGetUI
     - Microsoft.PowerToys
     - Microsoft.VisualStudioCode
     - Microsoft.WingetCreate
     - Notepad++.Notepad++
     - Obsidian.Obsidian
-    - Python.Python.3.13
     - VideoLAN.VLC
     - WinMerge.WinMerge
     - xanderfrangos.twinkletray

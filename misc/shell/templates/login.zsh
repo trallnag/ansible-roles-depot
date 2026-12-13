@@ -1,3 +1,5 @@
+# ANSIBLE-01a26f54-c364-7ac0-a91f-f1df5d6f32c1
+
 # PATH.
 x="{{ base_dirs_fhs__opt_exe_dir_path }}" && [[ -d $x && :$PATH: != *:$x:* ]] && PATH="$x:$PATH"
 x=/usr/local/sbin && [[ -d $x && :$PATH: != *:$x:* ]] && PATH="$x:$PATH"

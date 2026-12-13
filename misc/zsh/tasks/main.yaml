@@ -143,22 +143,22 @@
   loop:
     - name: ohmyzsh
       src: https://github.com/ohmyzsh/ohmyzsh.git
-      version: dc3bbcda2689b26cfb16e714225e263fa74e3f70
+      version: 8e3f188f0163b652e8c899bc47aae5ba66cfce45
     - name: powerlevel10k
       src: https://github.com/romkatv/powerlevel10k.git
-      version: 36f3045d69d1ba402db09d09eb12b42eebe0fa3b
+      version: 00919c410b0b831044202028b0d77caa1a3a2f5a
     - name: zsh-autosuggestions
       src: https://github.com/zsh-users/zsh-autosuggestions.git
       version: 85919cd1ffa7d2d5412f6d3fe437ebdbeeec4fc5
     - name: zsh-completions
       src: https://github.com/zsh-users/zsh-completions.git
-      version: 922abfe7073bc7af2d6950712670ceb5de73d4aa
+      version: cd09686037aaaaf5fa13f820d69461f98fa7b6fe
     - name: zsh-history-substring-search
       src: https://github.com/zsh-users/zsh-history-substring-search.git
-      version: 87ce96b1862928d84b1afe7c173316614b30e301
+      version: a0bdb0d47dbaba31dba2db7af8c48a5d9c74049a
     - name: zsh-syntax-highlighting
       src: https://github.com/zsh-users/zsh-syntax-highlighting.git
-      version: 5eb677bb0fa9a3e60f0eff031dc13926e093df92
+      version: 0c549153c86faeac6078497c9c34a4abb11da001
   register: zsh__clone_plugins
 
 - name: Copy plugins from shared to user
@@ -327,13 +327,13 @@
 - name: Place .zshenv in home
   ansible.builtin.copy:
     dest: /home/{{ ansible_user }}/.zshenv
-    content: ZDOTDIR="{{ zsh__config_dir_path }}
+    content: ZDOTDIR="{{ zsh__config_dir_path }}"
     mode: u=rw,g=,o=
 
 - name: Place .zshenv in home for root
   ansible.builtin.copy:
     dest: /root/.zshenv
-    content: ZDOTDIR="{{ zsh__root_config_dir_path }}
+    content: ZDOTDIR="{{ zsh__root_config_dir_path }}"
     mode: u=rw,g=,o=
   become: true
 

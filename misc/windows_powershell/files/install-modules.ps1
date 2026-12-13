@@ -1,5 +1,6 @@
 $ErrorActionPreference = "Stop"
 Set-StrictMode -Version Latest
+$PSStyle.OutputRendering = 'PlainText'
 
 function Install-PSResourceWrapped {
   [CmdletBinding()]
