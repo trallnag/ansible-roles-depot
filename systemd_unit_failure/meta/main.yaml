@@ -1,3 +1,0 @@
-dependencies:
-  - { role: base_dirs_fhs, tags: [base_dirs_fhs] }
-  - { role: windows_burnt_toast, tags: [windows_burnt_toast] }
