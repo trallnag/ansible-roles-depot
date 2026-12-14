@@ -1,0 +1,52 @@
+- name: Set data dir path fact
+  ansible.builtin.set_fact:
+    windows_onfailure_alert__data_dir_path: >-
+      {{ base_dirs_fhs__opt_data_dir_path }}/windows-onfailure-alert
+
+- name: Set miscellaneous facts
+  ansible.builtin.set_fact:
+    windows_onfailure_alert__systemd_unit_name: windows-onfailure-alert@.service
+    windows_onfailure_alert__example_systemd_unit_name: windows-onfailure-alert-example.service
+
+    windows_onfailure_alert__script_path: >-
+      {{ windows_onfailure_alert__data_dir_path }}/alert.bash
+
+- name: Create dir
+  ansible.builtin.file:
+    path: "{{ windows_onfailure_alert__data_dir_path }}"
+    state: directory
+  become: true
+
+- name: Render and place script
+  ansible.builtin.template:
+    src: "{{ windows_onfailure_alert__script_path | basename }}"
+    dest: "{{ windows_onfailure_alert__script_path }}"
+    mode: u=rwx,g=r,o=r
+  become: true
+  register: windows_onfailure_alert__render_and_place_script
+
+- name: Set up systemd unit
+  ansible.builtin.include_role:
+    name: trallnag.systemd_unit
+  vars:
+    systemd_unit__name: "{{ windows_onfailure_alert__systemd_unit_name }}"
+    systemd_unit__content: >-
+      {{
+        lookup(
+          "ansible.builtin.template",
+          windows_onfailure_alert__systemd_unit_name
+        )
+      }}
+
+- name: Set up example systemd unit
+  ansible.builtin.include_role:
+    name: trallnag.systemd_unit
+  vars:
+    systemd_unit__name: "{{ windows_onfailure_alert__example_systemd_unit_name }}"
+    systemd_unit__content: >-
+      {{
+        lookup(
+          "ansible.builtin.template",
+          windows_onfailure_alert__example_systemd_unit_name
+        )
+      }}

@@ -1,0 +1,11 @@
+[Unit]
+
+Description=Windows OnFailure Alert %I
+
+[Service]
+
+Type=oneshot
+
+ExecStart={{ windows_onfailure_alert__script_path }} %I
+
+TimeoutStartSec=10s

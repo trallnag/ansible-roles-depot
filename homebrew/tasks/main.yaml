@@ -16,10 +16,19 @@
       - procps
   become: true
 
+- name: Create directory with user ownership
+  ansible.builtin.file:
+    path: "{{ homebrew_data_dir_path }}"
+    state: directory
+    owner: "{{ ansible_user }}"
+    group: "{{ ansible_user }}"
+    mode: u=rwx,g=rx,o=rx
+  become: true
+
 - name: Install
   ansible.builtin.shell:
     executable: /usr/bin/bash
-    cmd: "{{ lookup('ansible.builtin.template', 'install.sh') }}"
+    cmd: "{{ lookup('ansible.builtin.template', 'install.bash') }}"
   register: homebrew_install
   changed_when: "'status=changed' in homebrew_install.stdout"
 

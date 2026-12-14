@@ -1,5 +1,4 @@
 dependencies:
+  - { role: base_dirs_xdg, tags: [base_dirs_xdg] }
   - { role: onfailure_alert, tags: [onfailure_alert] }
   - { role: shell, tags: [shell] }
-  - { role: windows_burnt_toast, tags: [windows_burnt_toast] }
-  - { role: base_dirs_xdg, tags: [base_dirs_xdg] }

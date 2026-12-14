@@ -14,6 +14,7 @@
       - optipng # http://optipng.sourceforge.net
       - shellcheck # https://github.com/koalaman/shellcheck
       - shfmt # https://github.com/mvdan/sh
+      - uv # https://docs.astral.sh/uv/
       - watchexec # https://github.com/watchexec/watchexec
       - zellij # https://github.com/zellij-org/zellij
     path: "{{ homebrew_exe_dir_path }}"

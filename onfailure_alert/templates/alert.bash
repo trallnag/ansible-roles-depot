@@ -1,5 +1,7 @@
 #!/usr/bin/bash
 
+# ANSIBLE-01a27056-a723-7bb6-8ae5-3ccf22a56358
+
 set -euo pipefail
 
 # Name of the systemd unit that has failed.

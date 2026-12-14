@@ -9,7 +9,7 @@
     onfailure_alert__example_systemd_unit_name: onfailure-alert-example.service
 
     onfailure_alert__script_path: >-
-      {{ onfailure_alert__data_dir_path }}/alert.sh
+      {{ onfailure_alert__data_dir_path }}/alert.bash
 
 - name: Create dir
   ansible.builtin.file:

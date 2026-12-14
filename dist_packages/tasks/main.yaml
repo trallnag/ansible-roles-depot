@@ -1,6 +1,7 @@
 - name: Install
   ansible.builtin.apt:
     name:
+      - ffmpeg
       - graphviz
       - jq
       - socat

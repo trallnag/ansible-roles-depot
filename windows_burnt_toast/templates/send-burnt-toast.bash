@@ -10,7 +10,7 @@ Usage: $0 [OPTIONS]
 
 Options:
   --id ID            Unique identifier for the notification (default: Unix timestamp).
-  --subject SUBJECT  Subject of the notification (default: "Notification").
+  --subject SUBJECT  Subject of the notification. Completely optional. Empty by default.
   --message MSG      Message body of the notification (default: "No message provided.").
   -h, --help         Show this help message and exit.
 EOF
@@ -63,8 +63,7 @@ fi
 
 # Apply defaults if not provided.
 id="${id:-$(date +%s)}"
-subject="${subject:-No Subject}"
-message="${message:-No message.}"
+message="${message:-No message provided.}"
 
 # Construct PowerShell command.
 command='New-BurntToastNotification '
