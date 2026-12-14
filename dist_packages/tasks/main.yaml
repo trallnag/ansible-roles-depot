@@ -8,5 +8,6 @@
       - telnet
       - unzip
       - uuid-runtime
+      - xdg-utils
       - zip
   become: true

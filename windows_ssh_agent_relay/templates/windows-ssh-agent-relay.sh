@@ -1,5 +1,7 @@
 #!/usr/bin/sh
 
+# ANSIBLE-01a274e7-770a-7dda-87b2-626c37d9031d
+
 set -eu
 
 # Create socket directory if it does not exist yet.

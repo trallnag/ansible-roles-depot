@@ -2,6 +2,7 @@
   community.general.homebrew:
     name:
       - age # https://github.com/FiloSottile/age
+      - asdf # https://asdf-vm.com/
       - cosign # https://github.com/sigstore/cosign
       - fd # https://github.com/sharkdp/fd
       - gh # https://github.com/cli/cli
