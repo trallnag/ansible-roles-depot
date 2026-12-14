@@ -1,0 +1,5 @@
+- name: Install
+  ansible.builtin.shell:
+    cmd: curl -fsSL https://antigravity.google/cli/install.sh | bash
+    executable: /usr/bin/bash
+    creates: /home/{{ ansible_user }}/.local/bin/agy
