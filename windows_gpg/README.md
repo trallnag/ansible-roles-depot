@@ -1,4 +1,4 @@
-# Ansible role `gpg`
+# Ansible role `windows_gpg`
 
 Sets up GnuPG. For pin entry, the executable on Windows is used.
 
