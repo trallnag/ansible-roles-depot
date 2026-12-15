@@ -5,7 +5,7 @@ Description=Windows GPG Agent Trigger
 StartLimitIntervalSec=120
 StartLimitBurst=5
 
-OnFailure={{ onfailure_alert__systemd_unit_name | replace('@', '@%n') }}
+OnFailure={{ windows_onfailure_alert__systemd_unit_name | replace('@', '@%n') }}
 
 [Service]
 
