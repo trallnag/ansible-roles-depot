@@ -7,7 +7,7 @@ $PSStyle.OutputRendering = 'PlainText'
 #
 
 $shortcutName = "GPG Agent"
-$executablePath = "C:\Program Files (x86)\GnuPG\bin\gpg-connect-agent.exe"
+$executablePath = "C:\Program Files\GnuPG\bin\gpg-connect-agent.exe"
 $startupPath = [System.Environment]::GetFolderPath("Startup")
 $shortcutPath = [System.IO.Path]::Combine($startupPath, $shortcutName)
 $shortcutPath += ".lnk"
