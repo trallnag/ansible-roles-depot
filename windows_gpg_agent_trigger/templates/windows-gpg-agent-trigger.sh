@@ -1,5 +1,7 @@
 #!/usr/bin/sh
 
+# ANSIBLE-bb850f47-c1b7-4603-a2c2-18b977b15732
+
 set -eu
 
 if [ -f "{{ windows_gpg_agent_trigger__lock_path }}" ]; then
