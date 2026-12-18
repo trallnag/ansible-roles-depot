@@ -40,3 +40,9 @@ export XDG_STATE_HOME="{{ base_dirs_xdg__state_dir_path }}"
 export DOT_SHELL_BASH_LOGIN_SCRIPT_PATH="{{ shell__bash_login_script_path }}"
 export DOT_SHELL_FISH_LOGIN_SCRIPT_PATH="{{ shell__fish_login_script_path }}"
 export DOT_SHELL_ZSH_LOGIN_SCRIPT_PATH="{{ shell__zsh_login_script_path }}"
+
+# Dircolors. And remove background color for directories. Why? When I navigate
+# in WSL to mounted Windows drives, the background color for directories can be
+# hard to read.
+eval "$(dircolors -b)"
+export LS_COLORS="${LS_COLORS}:ow=01;34:"

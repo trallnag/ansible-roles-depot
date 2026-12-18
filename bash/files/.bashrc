@@ -195,6 +195,10 @@ alias pls='sudo $(history -p !!)'
 # Remove, but interactive.
 alias rmi='rm -i'
 
+# Good old ls and ll commands.
+alias ls='ls --color=auto -F --group-directories-first'
+alias ll='ls -lah --color=auto --group-directories-first'
+
 #endregion
 
 #region source_dyn_aliases

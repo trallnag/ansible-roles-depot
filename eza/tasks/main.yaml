@@ -57,20 +57,6 @@
           --mounts
           --no-time
           --time-style=long-iso
-      - word: ll
-        subst: >-
-          eza
-          --all
-          --classify
-          --git
-          --git-repos
-          --group-directories-first
-          --header
-          --icons=auto
-          --long
-          --mounts
-          --no-time
-          --time-style=long-iso
       - word: ex
         subst: >-
           eza
